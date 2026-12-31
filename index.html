@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Professional Portfolio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg,
+        #ffdddd, #ffe0b2, #fff9c4,
+        #dcedc8, #bbdefb, #eeeeee);
+    color: #222;
+    text-align: center;
+}
+
+header {
+    background: linear-gradient(90deg,
+        red, orange, yellow, green, blue, grey);
+    color: white;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 10px;
+}
+
+nav {
+    background: #333;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #999;
+}
+
+.card h2 {
+    color: #333;
+}
+
+select {
+    padding: 12px;
+    width: 230px;
+    border-radius: 8px;
+    font-size: 16px;
+    margin: 15px;
+}
+
+button, .download {
+    display: inline-block;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.red {
+    background: #e60000;
+}
+
+.green {
+    background: #159447;
+}
+
+.orange {
+    background: #ff8800;
+}
+
+.yellow {
+    background: #e0b000;
+}
+
+.blue {
+    background: #1769aa;
+}
+
+.grey {
+    background: #666;
+}
+
+.download:hover {
+    opacity: 0.75;
+}
+
+footer {
+    background: #333;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MY PORTFOLIO</h1>
+    <h3>Welcome to My Professional Website</h3>
+    <p>Student | Future IT Professional | Learner</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#downloads">Downloads</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+    <section class="card" id="home">
+        <h2>Welcome to My Portfolio</h2>
+        <p>
+            Welcome to my personal portfolio website.
+            Here you can view and download my resume
+            and educational certificates.
+        </p>
+    </section>
+
+    <section class="card" id="about">
+        <h2>About Me</h2>
+        <p><b>Name:</b> Your Name</p>
+        <p><b>College:</b> Your College Name</p>
+        <p><b>Degree:</b> B.Tech Information Technology</p>
+        <p><b>Skills:</b> C, C++, Python</p>
+        <p><b>Location:</b> Erode</p>
+    </section>
+
+    <section class="card" id="downloads">
+        <h2>Download My Documents</h2>
+
+        <p>Select your required document:</p>
+
+        <select id="documentChoice">
+            <option value="">-- Select Document --</option>
+            <option value="resume.pdf">Resume PDF</option>
+            <option value="certificate.pdf">
+                Certificate PDF
+            </option>
+        </select>
+
+        <br>
+
+        <button class="blue" onclick="downloadSelected()">
+            Download Selected File
+        </button>
+
+        <hr>
+
+        <h3>Resume Download</h3>
+        <a class="download red"
+           href="resume.pdf"
+           download="resume.pdf">
+           Download Resume
+        </a>
+
+        <h3>Certificate Download</h3>
+        <a class="download green"
+           href="certificate.pdf"
+           download="certificate.pdf">
+           Download Certificate
+        </a>
+
+    </section>
+
+    <section class="card" id="contact">
+        <h2>Contact Me</h2>
+        <p>Email: your-email@gmail.com</p>
+        <p>Location: Erode, Tamil Nadu</p>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 My Portfolio Website</p>
+    <p>Designed using HTML and CSS</p>
+</footer>
+
+<script>
+function downloadSelected() {
+    const file = document.getElementById(
+        "documentChoice"
+    ).value;
+
+    if (file === "") {
+        alert("Please select a document first!");
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.href = file;
+    link.download = file;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+</script>
+
+</body>
+</html>
